@@ -22,10 +22,6 @@ RSpec.describe RepoSummaryService do
 
   subject(:service) { described_class.new(client: client) }
 
-  before do
-    Rails.cache.clear
-  end
-
   describe "#call" do
     before do
       allow(client).to receive(:fetch_repo).with(owner, repo).and_return(github_response)
