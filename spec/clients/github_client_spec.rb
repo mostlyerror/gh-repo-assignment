@@ -84,6 +84,24 @@ RSpec.describe GithubClient do
       end
     end
 
+    context "when the repo was renamed (302 redirect)" do
+      let(:redirected_url) { "https://api.github.com/repos/ruby/setup-ruby-renamed" }
+
+      before do
+        stub_request(:get, api_url)
+          .to_return(status: 302, headers: { "Location" => redirected_url })
+        stub_request(:get, redirected_url)
+          .to_return(status: 200, body: success_body, headers: { "Content-Type" => "application/json" })
+      end
+
+      it "follows the redirect and returns parsed data" do
+        result = client.fetch_repo(owner, repo)
+
+        expect(result).to be_a(Hash)
+        expect(result["full_name"]).to eq("ruby/setup-ruby")
+      end
+    end
+
     it "sends Accept and User-Agent headers" do
       stub_request(:get, api_url)
         .with(headers: {

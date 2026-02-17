@@ -22,6 +22,7 @@ class GithubClient
 
   def connection
     @connection ||= Faraday.new(url: BASE_URL) do |f|
+      f.response :follow_redirects
       f.headers["Accept"] = "application/vnd.github.v3+json"
       f.headers["User-Agent"] = "acclinate-assignment"
       f.headers["Authorization"] = "Bearer #{ENV['GITHUB_TOKEN']}" if ENV["GITHUB_TOKEN"].present?

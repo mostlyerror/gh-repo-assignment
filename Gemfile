@@ -33,6 +33,7 @@ gem "thruster", require: false
 
 # HTTP client for GitHub API
 gem "faraday"
+gem "faraday-follow_redirects"
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
