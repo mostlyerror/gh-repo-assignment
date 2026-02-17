@@ -4,13 +4,8 @@ class RepoSummaryService
   SUMMARY_FIELDS = %w[
     full_name
     description
-    language
     stargazers_count
-    forks_count
     open_issues_count
-    watchers_count
-    created_at
-    updated_at
   ].freeze
 
   def initialize(client: GithubClient.new)

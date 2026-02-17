@@ -27,19 +27,14 @@ RSpec.describe RepoSummaryService do
       allow(client).to receive(:fetch_repo).with(owner, repo).and_return(github_response)
     end
 
-    it "returns the transformed summary shape" do
+    it "returns only the required summary fields" do
       result = service.call(owner, repo)
 
       expect(result).to eq(
         full_name: "ruby/setup-ruby",
         description: "An action to download a prebuilt Ruby",
-        language: "Ruby",
         stargazers_count: 500,
-        forks_count: 100,
-        open_issues_count: 25,
-        watchers_count: 500,
-        created_at: "2019-10-01T00:00:00Z",
-        updated_at: "2024-01-01T00:00:00Z"
+        open_issues_count: 25
       )
     end
 

@@ -32,10 +32,10 @@ RSpec.describe "GET /repo_summary", type: :request do
       expect(response).to have_http_status(:ok)
 
       json = JSON.parse(response.body)
+      expect(json.keys).to contain_exactly("full_name", "description", "stargazers_count", "open_issues_count")
       expect(json["full_name"]).to eq("ruby/setup-ruby")
       expect(json["stargazers_count"]).to eq(500)
       expect(json["open_issues_count"]).to eq(25)
-      expect(json["language"]).to eq("Ruby")
     end
   end
 
