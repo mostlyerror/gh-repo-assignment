@@ -45,6 +45,19 @@ RSpec.describe RepoSummaryService do
       expect(client).to have_received(:fetch_repo).once
     end
 
+    it "strips whitespace and downcases before calling the client" do
+      service.call("  Ruby ", " Setup-Ruby  ")
+
+      expect(client).to have_received(:fetch_repo).with("ruby", "setup-ruby")
+    end
+
+    it "treats owner/repo as case-insensitive for caching" do
+      service.call("Ruby", "Setup-Ruby")
+      service.call(owner, repo)
+
+      expect(client).to have_received(:fetch_repo).once
+    end
+
     it "uses separate cache entries for different repos" do
       other_response = github_response.merge("full_name" => "rails/rails", "stargazers_count" => 9999)
       allow(client).to receive(:fetch_repo).with("rails", "rails").and_return(other_response)

@@ -13,6 +13,8 @@ class RepoSummaryService
   end
 
   def call(owner, repo)
+    owner = owner.strip.downcase
+    repo = repo.strip.downcase
     cache_key = "repo_summary:#{owner}/#{repo}"
 
     Rails.cache.fetch(cache_key, expires_in: CACHE_TTL) do
